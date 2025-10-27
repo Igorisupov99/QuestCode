@@ -1,0 +1,98 @@
+:root {
+  --fantasy-bg: #d6b37a;
+  --fantasy-surface: #f5deb3;
+  --fantasy-surface-2: #fff8dc;
+  --fantasy-border: #8b5a2b;
+  --fantasy-text: #4b2e05;
+  --fantasy-muted: #5c3b09;
+  --fantasy-gold: #d4a017;
+  --fantasy-gold-2: #a97400;
+  --fantasy-accent: #6b3e15;
+}
+
+.page {
+  min-height: 100vh;
+  font-family: 'Cormorant Garamond', serif;
+  padding: 20px 0;
+  position: relative;
+}
+
+.page::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('/fcbdb22c-619d-4a24-b5b5-784e11027e94.png') no-repeat center center;
+  background-size: cover;
+  z-index: -2;
+}
+
+.page::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(244, 225, 193, 0.7), rgba(230, 210, 181, 0.7), rgba(216, 195, 165, 0.7));
+  z-index: -1;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--fantasy-text);
+}
+
+.title {
+  font-size: 57.6px;
+  font-weight: 800;
+  margin: 0 0 16px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 1px;
+  color: var(--fantasy-text);
+}
+
+.subtitle {
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0;
+  color: var(--fantasy-muted);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .page {
+    padding: 16px 0;
+  }
+  
+  .container {
+    padding: 0 16px;
+  }
+  
+  .title {
+    font-size: 43.2px;
+  }
+  
+  .subtitle {
+    font-size: 21.6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 33.6px;
+  }
+  
+  .subtitle {
+    font-size: 19.2px;
+  }
+}

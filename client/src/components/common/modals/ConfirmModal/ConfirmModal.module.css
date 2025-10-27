@@ -1,0 +1,236 @@
+/* ===== Confirm Modal Styling (matching MainPage modal style) ===== */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  min-height: 100dvh;
+}
+
+.modalContent {
+  position: relative;
+  width: min(520px, 92vw);
+  max-height: 85vh;
+  overflow: auto;
+  background: linear-gradient(180deg, #24170e, #2c1b10);
+  color: #f7f4ef;
+  border: 2px solid #4f311b;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 8px 16px rgba(0, 0, 0, 0.3);
+  animation: modal-pop 0.3s ease-out;
+}
+
+@keyframes modal-pop {
+  from {
+    transform: translateY(20px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.closeBtn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #4f311b;
+  border-radius: 50%;
+  background: #2a1b10;
+  color: #f7f4ef;
+  cursor: pointer;
+  font-size: 21.6px;
+  font-weight: bold;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.closeBtn:hover {
+  background: #352214;
+  border-color: #b8922d;
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.closeBtn:active {
+  transform: scale(0.95);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #4f311b;
+}
+
+.iconContainer {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b4513, #a0522d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(139, 69, 19, 0.3);
+  flex-shrink: 0;
+}
+
+.icon {
+  font-size: 28.8px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.title {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #f7f4ef;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.modalBody {
+  margin-bottom: 24px;
+}
+
+.message {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #e0d5c7;
+  text-align: center;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.cancelButton {
+  appearance: none;
+  border: 2px solid #4f311b;
+  background: #2a1b10;
+  color: #f7f4ef;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-family: inherit;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.cancelButton:hover {
+  background: #352214;
+  border-color: #b8922d;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+}
+
+.cancelButton:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.confirmButton {
+  appearance: none;
+  border: 2px solid #4f311b;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  font-family: inherit;
+  text-shadow: 0 1px 0 #f3e0c0;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.confirmButton_warning {
+  background: linear-gradient(180deg, #b8922d, #8b6914);
+  color: #2a1b10;
+}
+
+.confirmButton_danger {
+  background: linear-gradient(180deg, #dc3545, #c82333);
+  color: #ffffff;
+  border-color: #b21e2f;
+}
+
+.confirmButton_info {
+  background: linear-gradient(180deg, #17a2b8, #138496);
+  color: #ffffff;
+  border-color: #117a8b;
+}
+
+.confirmButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+}
+
+.confirmButton_warning:hover {
+  background: linear-gradient(180deg, #c8a235, #9d7a1a);
+}
+
+.confirmButton_danger:hover {
+  background: linear-gradient(180deg, #e74c3c, #c0392b);
+}
+
+.confirmButton_info:hover {
+  background: linear-gradient(180deg, #20c997, #17a2b8);
+}
+
+.confirmButton:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+  .modalContent {
+    width: min(90vw, 400px);
+    padding: 20px;
+  }
+  
+  .title {
+    font-size: 1.5rem;
+  }
+  
+  .message {
+    font-size: 1rem;
+  }
+  
+  .iconContainer {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .icon {
+    font-size: 24px;
+  }
+  
+  .modalActions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .cancelButton,
+  .confirmButton {
+    width: 100%;
+  }
+}

@@ -1,0 +1,337 @@
+.poi {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 2;
+}
+
+/* Стиль для обычных точек (кружки) */
+.marker {
+  width: clamp(28px, 1.6vw, 32px);
+  height: clamp(28px, 1.6vw, 32px);
+  border-radius: 50%;
+  border: 2px solid #5b3b17;
+  box-shadow:
+    0 0 0 2px rgba(255, 223, 140, 0.35) inset,
+    0 2px 6px rgba(0,0,0,0.35);
+  background: radial-gradient(circle at 30% 30%, #ffd86b, #c77b28 65%, #8b4d1e);
+}
+
+/* Стиль для экзаменационной точки - звезда */
+.poi[data-point-id^="exam"] .marker {
+  width: clamp(32px, 2vw, 40px);
+  height: clamp(32px, 2vw, 40px);
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.starIcon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Анимация пульсации для доступной экзаменационной точки */
+.poi[data-point-id^="exam"].available .starIcon {
+  animation: starPulse 2s ease-in-out infinite;
+}
+
+/* Базовый класс для активного состояния */
+.active {
+  /* Базовые стили для активного состояния - могут быть расширены */
+  position: relative;
+}
+
+/* Стили для активных обычных поинтов */
+.poi.active .marker {
+  transform: scale(1.1);
+  box-shadow: 
+    0 0 0 2px rgba(255, 223, 140, 0.35) inset,
+    0 0 12px rgba(135, 206, 235, 0.8),
+    0 2px 6px rgba(0,0,0,0.35);
+  border-color: #4682b4;
+  border-width: 3px;
+  background: radial-gradient(circle at 30% 30%, #e0f6ff, #87ceeb 65%, #4682b4);
+}
+
+/* Специальная анимация для активного экзамена */
+.poi[data-point-id^="exam"].active .starIcon {
+  animation: activeExamPulse 1s ease-in-out infinite !important;
+}
+
+@keyframes activeExamPulse {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(255, 165, 0, 0.9)) brightness(1.2);
+  }
+  50% {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 20px rgba(255, 165, 0, 1)) brightness(1.4);
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(255, 165, 0, 0.9)) brightness(1.2);
+  }
+}
+
+@keyframes starPulse {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.8));
+  }
+  50% {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.9));
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.8));
+  }
+}
+
+/* Завершенная экзаменационная точка */
+.poi[data-point-id^="exam"].completed .starIcon {
+  filter: drop-shadow(0 2px 6px rgba(76, 175, 80, 0.4));
+}
+
+/* Заблокированная экзаменационная точка */
+.poi[data-point-id^="exam"].locked .starIcon {
+  opacity: 0.5;
+  filter: grayscale(0.7) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+}
+
+/* Старые активные стили удалены */
+
+.available .marker {
+  animation: poiPulse 2s ease-in-out infinite;
+}
+
+/* Старые keyframes удалены */
+
+@keyframes poiPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 200, 90, 0.55), 0 2px 6px rgba(0,0,0,0.35); }
+  70%  { box-shadow: 0 0 0 10px rgba(255, 200, 90, 0), 0 2px 6px rgba(0,0,0,0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 200, 90, 0), 0 2px 6px rgba(0,0,0,0.35); }
+}
+
+.completed .marker {
+  background: radial-gradient(circle at 30% 30%, #b6f3a1, #4caf50 60%, #2e7d32);
+  border-color: #2e5726;
+}
+
+.locked {
+  cursor: not-allowed;
+  opacity: 0.55;
+  filter: grayscale(0.7);
+}
+.locked .marker {
+  background: radial-gradient(circle at 30% 30%, #e0e0e0, #bdbdbd 60%, #9e9e9e);
+  border-color: #8f8f8f;
+  box-shadow: none;
+}
+
+.badge {
+  white-space: nowrap;
+  pointer-events: none;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: clamp(12px, 1.1vw, 14px);
+  letter-spacing: 0.3px;
+  color: #3a2a16;
+  border: 1px solid #8b6b3e;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 4px 10px rgba(0,0,0,0.2);
+  background:
+    linear-gradient(180deg, rgba(255,248,225,0.95), rgba(240,220,180,0.95)),
+    repeating-linear-gradient( 45deg, rgba(0,0,0,0.02) 0 2px, rgba(0,0,0,0.04) 2px 4px);
+}
+
+/* Стиль для бейджа экзамена */
+.poi[data-point-id^="exam"] .badge {
+  background: linear-gradient(180deg, rgba(255, 245, 157, 0.95), rgba(255, 193, 7, 0.95));
+  border-color: #ff9800;
+  color: #5d4037;
+  font-weight: 700;
+}
+
+.completed .badge {
+  border-color: #3f6d3f;
+  color: #264125;
+}
+.locked .badge {
+  opacity: 0.7;
+}
+
+.poi:focus-visible .badge,
+.poi:hover .badge {
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 6px 12px rgba(0,0,0,0.28);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+/* Активные стили убраны из CSS файла - используем только инлайн стили в компоненте */
+
+/* ===== HOVER ЭФФЕКТЫ ДЛЯ ДОСТУПНЫХ ТОЧЕК ===== */
+
+/* Ховер для доступных обычных точек */
+.poi.available:hover .marker {
+  transform: scale(1.15);
+  background: radial-gradient(circle at 30% 30%, #fff3a0, #ffd54f 65%, #ff9800);
+  border-color: #ff9800;
+  border-width: 3px;
+  box-shadow: 
+    0 0 0 3px rgba(255, 193, 7, 0.4) inset,
+    0 0 20px rgba(255, 152, 0, 0.6),
+    0 4px 12px rgba(0,0,0,0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Ховер для доступных экзаменов */
+.poi[data-point-id^="exam"].available:hover .starIcon {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 25px rgba(255, 193, 7, 0.9)) brightness(1.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: starRotate 6s linear infinite, hoverGlow 1.5s ease-in-out infinite;
+}
+
+/* Дополнительный эффект свечения для ховера экзаменов */
+.poi[data-point-id^="exam"].available:hover .marker::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120%;
+  height: 120%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 193, 7, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: hoverGlow 1.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes hoverGlow {
+  0% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  100% {
+    opacity: 0.3;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}
+
+/* Улучшенная анимация пульсации при ховере для обычных точек */
+.poi.available:hover .marker {
+  animation: hoverPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes hoverPulse {
+  0% {
+    box-shadow: 
+      0 0 0 3px rgba(255, 193, 7, 0.4) inset,
+      0 0 20px rgba(255, 152, 0, 0.6),
+      0 4px 12px rgba(0,0,0,0.4);
+  }
+  50% {
+    box-shadow: 
+      0 0 0 3px rgba(255, 193, 7, 0.4) inset,
+      0 0 30px rgba(255, 152, 0, 0.8),
+      0 6px 16px rgba(0,0,0,0.5);
+  }
+  100% {
+    box-shadow: 
+      0 0 0 3px rgba(255, 193, 7, 0.4) inset,
+      0 0 20px rgba(255, 152, 0, 0.6),
+      0 4px 12px rgba(0,0,0,0.4);
+  }
+}
+
+/* Дополнительный эффект для ховера - легкое покачивание только маркера */
+.poi.available:hover .marker {
+  animation: hoverPulse 1.5s ease-in-out infinite, gentleSway 2s ease-in-out infinite;
+}
+
+@keyframes gentleSway {
+  0%, 100% {
+    transform: scale(1.15) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.15) rotate(1deg);
+  }
+  75% {
+    transform: scale(1.15) rotate(-1deg);
+  }
+}
+
+/* Специальный эффект для экзаменов при ховере - вращение звезды */
+.poi[data-point-id^="exam"].available:hover .starIcon {
+  animation: starRotate 6s linear infinite;
+}
+
+@keyframes starRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Убираем стандартную анимацию пульсации при ховере - теперь объединено выше */
+
+/* Анимация для экзаменов теперь объединена выше */
+
+/* Отключаем ховер для заблокированных и завершенных элементов */
+.poi.locked:hover,
+.poi.completed:hover {
+  cursor: not-allowed;
+}
+
+.poi.locked:hover .marker,
+.poi.completed:hover .marker,
+.poi.locked:hover .starIcon,
+.poi.completed:hover .starIcon {
+  transform: none;
+  animation: none;
+  filter: none;
+}
+
+/* Убираем эффекты для активных элементов при ховере (чтобы не конфликтовать с активным состоянием) */
+.poi.active:hover .marker,
+.poi.active:hover .starIcon {
+  animation: none;
+}
+
+.poi.active:hover {
+  animation: none;
+}
+
+/* Убираем анимацию покачивания с самого элемента .poi, чтобы не влиять на позиционирование */
+.poi.available:hover {
+  animation: none;
+}

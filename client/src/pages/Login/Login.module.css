@@ -1,0 +1,84 @@
+.loginPage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(
+      rgba(244, 225, 193, 0.3),
+      rgba(216, 195, 165, 0.4)
+    ),
+    url('/ChatGPT Image Sep 13, 2025, 12_08_17 PM.png') center/cover no-repeat;
+  padding: 20px;
+  font-family: 'Cormorant Garamond', serif;
+  position: relative;
+}
+
+.loginCard {
+  background: rgba(255, 248, 230, 0.97);
+  padding: 32px;
+  border-radius: 12px;
+  border: 2px solid #8b5a2b;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  max-height: 90vh;
+  overflow-y: auto;
+  backdrop-filter: blur(3px);
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #4b2e05;
+  margin-bottom: 6px;
+  text-shadow: 1px 1px #f9e4b7;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #5c3b09;
+  margin-bottom: 18px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.submitButton {
+  margin-top: 10px;
+  width: 100%;
+  background: linear-gradient(180deg, #d4a017, #a97400);
+  border: 2px solid #5a3c00;
+  border-radius: 8px;
+  color: #fff6d6;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.1s ease-in-out;
+}
+
+.submitButton:hover {
+  transform: scale(1.03);
+  background: linear-gradient(180deg, #f0c33b, #c48a00);
+}
+
+.links {
+  margin-top: 16px;
+  font-size: 0.9rem;
+  color: #5c3b09;
+}
+
+.links a {
+  color: #a45c00;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.links a:hover {
+  text-decoration: underline;
+  color: #e67e00;
+}

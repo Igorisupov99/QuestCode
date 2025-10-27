@@ -1,0 +1,384 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+.lobbyPage {
+  display: flex;
+  height: calc(100vh - 70px); /* вычитаем высоту хедера */
+  background-image: url('/d5b6364e-a9f2-43a0-b862-f62e0e1c2596.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: 'Cormorant Garamond', serif;
+  padding: 20px;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.gameArea {
+  flex: 1;
+  position: relative;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  display: block;
+  overflow: hidden;
+  /* aspect-ratio задаётся инлайн-стилем по фактическому naturalWidth/Height */
+  max-width: 100%;
+  margin: 0;
+  /* Для правильного позиционирования модальных окон */
+  isolation: isolate;
+  background-image: url('/map.png');
+  background-repeat: no-repeat;
+  background-position: top left;
+  background-size: 100% 100%;
+  opacity: 0.7; /* 30% прозрачности */
+}
+
+.sidebar {
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.exitButton,
+.sendButton {
+  background: linear-gradient(180deg, #d8a35d, #b0752d);
+  border: 2px solid #6b3e15;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: bold;
+  font-size: 14.4px; /* Уменьшено на 10% с 16px */
+  color: #2c1810;
+  text-shadow: 0 1px 0 #f3e0c0;
+  box-shadow: 0 4px 0 #6b3e15, 0 6px 10px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.exitButton:hover,
+.sendButton:hover {
+  background: linear-gradient(180deg, #e8b76d, #c6853d);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #6b3e15, 0 8px 12px rgba(0, 0, 0, 0.3);
+}
+
+.exitButton:active,
+.sendButton:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #6b3e15, 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: rgba(245, 222, 179, 0.7); /* пергамент с 30% прозрачностью */
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+  min-height: 0; /* чтобы chatList не ломал высоту */
+}
+
+.chatTitle {
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  color: #5c3d2e;
+  font-size: 16.2px; /* Уменьшено на 10% с 18px */
+}
+
+/* Анимация для уведомления неактивного игрока */
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  10%, 90% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+.chatList {
+  flex: 1;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 8px;
+  background: rgba(255, 248, 220, 0.6);
+  overflow-y: auto; /* скролл только для сообщений */
+}
+
+.message {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1.35;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff8dc;
+  color: #5c3d2e;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+.systemMessage {
+  align-self: center;
+  font-size: 14.4px; /* Уменьшено на 10% с 16px */
+  color: #7f8c8d;
+  font-style: italic;
+}
+
+.author {
+  font-weight: 700;
+  color: #8b4513;
+}
+
+.text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* AI Message styling */
+.aiMessage {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  color: white;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 4px 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.aiMessage .author {
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.aiMessage .text {
+  color: white;
+}
+
+.usageInfo {
+  font-size: 14.4px; /* Уменьшено на 10% с 16px */
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+.chatForm {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.chatInput {
+  flex: 1;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.2);
+  background: #fffaf0;
+  outline: none;
+  padding: 0 12px;
+  color: #5c3d2e;
+}
+
+.chatInput::placeholder {
+  color: #a0522d;
+}
+
+/* AI Input Section */
+.aiInputSection {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden; /* Prevent children from overflowing */
+}
+
+.aiInput {
+  flex: 1;
+  min-width: 0; /* Allow input to shrink properly */
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: #fffaf0;
+  outline: none;
+  padding: 0 12px;
+  color: #5c3d2e;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.aiInput::placeholder {
+  color: #a0522d;
+}
+
+.aiInput:disabled {
+  background: #f5f5f5;
+  color: #999;
+  cursor: not-allowed;
+}
+
+.aiSendButton {
+  background: linear-gradient(135deg, #4ecdc4 0%, #44a08d 100%);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15.3px; /* Уменьшено на 10% с 17px */
+  transition: all 0.3s ease;
+  font-weight: 500;
+  font-family: inherit;
+  white-space: nowrap;
+  height: 40px;
+  box-sizing: border-box;
+}
+
+.aiSendButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(78, 205, 196, 0.4);
+}
+
+.aiSendButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mapButton {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 6px 10px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+/* Картинка карты больше не используется как <img>, рендерится как фон */
+
+.connectionIndicator {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  margin-left: 6px;
+}
+
+.online {
+  background: radial-gradient(circle at 30% 30%, #6df56d, #2d7a2d);
+  box-shadow: 0 0 6px #3ed93e, 0 0 10px rgba(62, 217, 62, 0.6);
+}
+
+.offline {
+  background: radial-gradient(circle at 30% 30%, #ff6b6b, #7a1f1f);
+  box-shadow: 0 0 6px #e63e3e, 0 0 10px rgba(230, 62, 62, 0.6);
+}
+
+.activePlayer {
+  color: #ff6b35; /* Яркий оранжевый цвет для лучшей видимости на фоне */
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7); /* Тень для лучшей читаемости */
+}
+
+.userItem {
+  padding: 2px 0;
+}
+
+.clickableUsername {
+  cursor: pointer;
+  transition: color 0.2s ease;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+}
+
+.clickableUsername:hover {
+  color: #2563eb;
+  text-decoration-color: #2563eb;
+}
+
+.roomInfo {
+  background: rgba(245, 222, 179, 0.7);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+.roomInfo h3 {
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  color: #5c3d2e;
+  font-size: 20px;
+}
+
+.usersList {
+  margin-top: 12px;
+}
+
+.usersList h4 {
+  margin: 0 0 3px 0;
+  font-weight: 600;
+  color: #5c3d2e;
+  font-size: 18px;
+}
+
+.usersList ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.username {
+  cursor: pointer;
+  transition: color 0.2s ease;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  color: #5c3d2e;
+  font-size: 16px;
+}
+
+.username:hover {
+  color: #2563eb;
+  text-decoration-color: #2563eb;
+}
+
+.activePlayerGreen {
+  color: #4caf50 !important;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.activePlayerGreen:hover {
+  color: #45a049 !important;
+}
+
+.scores {
+  background: rgba(245, 222, 179, 0.7);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+.scores h3 {
+  margin: 0 0 8px 0;
+  font-weight: 700;
+  color: #5c3d2e;
+  font-size: 20px;
+}
+
+.scores p {
+  margin: 2px 0;
+  color: #5c3d2e;
+  font-size: 16px;
+}
